@@ -12,7 +12,7 @@
     "icon": "✏️",
     "name": "漢字べんきょう",
     "desc": "ドリル・クイズ・書き順",
-    "url": "",
+    "url": "https://applers000.github.io/kanji-site/",
     "visible": true
   },
   {
@@ -65,10 +65,10 @@
   },
   {
     "cat": "あたまの体そう",
-    "icon": "🧠",
+    "icon": "💭",
     "name": "ワーキングメモリ",
     "desc": "数字をおぼえよう",
-    "url": "",
+    "url": "https://applers000.github.io/working-memory/",
     "visible": true
   },
   {
@@ -76,7 +76,7 @@
     "icon": "⚫",
     "name": "リバーシ",
     "desc": "2人で・CPUと",
-    "url": "",
+    "url": "https://applers000.github.io/reversi/",
     "visible": true
   },
   {
@@ -84,7 +84,7 @@
     "icon": "🐶",
     "name": "どうぶつ Hit&Blow",
     "desc": "どうぶつをあてよう",
-    "url": "",
+    "url": "https://applers000.github.io/hit-blow/",
     "visible": true
   },
   {
