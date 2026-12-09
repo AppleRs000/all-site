@@ -1,6 +1,6 @@
 [
   {
-    "cat": "べんきょう",
+    "cat": "勉強",
     "icon": "✖️",
     "name": "かけ算の筆算",
     "desc": "筆算のれんしゅう",
@@ -8,7 +8,7 @@
     "visible": true
   },
   {
-    "cat": "べんきょう",
+    "cat": "勉強",
     "icon": "✏️",
     "name": "漢字べんきょう",
     "desc": "ドリル・クイズ・書き順",
@@ -16,7 +16,7 @@
     "visible": true
   },
   {
-    "cat": "べんきょう",
+    "cat": "勉強",
     "icon": "🧮",
     "name": "そろばん",
     "desc": "たまを動かして計算",
@@ -24,7 +24,15 @@
     "visible": true
   },
   {
-    "cat": "べんきょう",
+    "cat": "勉強",
+    "icon": "⭐",
+    "name": "マス計算",
+    "desc": "",
+    "url": "https://applers000.github.io/10-10grid-math-drill/",
+    "visible": true
+  },
+  {
+    "cat": "勉強",
     "icon": "⌨️",
     "name": "地名タイピング",
     "desc": "地図をぬりながら入力",
@@ -32,7 +40,15 @@
     "visible": true
   },
   {
-    "cat": "べんきょう",
+    "cat": "勉強",
+    "icon": "🗒️",
+    "name": "暗算",
+    "desc": "",
+    "url": "https://applers000.github.io/anzan-meijin/",
+    "visible": true
+  },
+  {
+    "cat": "勉強",
     "icon": "➗",
     "name": "あまりのあるわりざん",
     "desc": "わりざんたんけん",
@@ -49,18 +65,18 @@
   },
   {
     "cat": "あたまの体そう",
-    "icon": "🤖",
-    "name": "ロボット迷路",
-    "desc": "矢印をならべてゴール",
-    "url": "https://applers000.github.io/maze/",
-    "visible": true
-  },
-  {
-    "cat": "あたまの体そう",
     "icon": "🌀",
     "name": "迷路",
     "desc": "あそぶ・印刷する",
     "url": "https://applers000.github.io/Maze_Workshop/",
+    "visible": true
+  },
+  {
+    "cat": "あたまの体そう",
+    "icon": "🤖",
+    "name": "ロボット迷路",
+    "desc": "矢印をならべてゴール",
+    "url": "https://applers000.github.io/maze/",
     "visible": true
   },
   {
@@ -85,6 +101,14 @@
     "name": "どうぶつ Hit&Blow",
     "desc": "どうぶつをあてよう",
     "url": "https://applers000.github.io/hit-blow/",
+    "visible": true
+  },
+  {
+    "cat": "あたまの体そう",
+    "icon": "⭐",
+    "name": "迷路",
+    "desc": "",
+    "url": "https://applers000.github.io/Maze_Workshop/",
     "visible": true
   },
   {
