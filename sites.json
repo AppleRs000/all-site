@@ -27,7 +27,7 @@
     "cat": "勉強",
     "icon": "⭐",
     "name": "マス計算",
-    "desc": "",
+    "desc": "たし算、ひき算、かけ算",
     "url": "https://applers000.github.io/10-10grid-math-drill/",
     "visible": true
   },
@@ -43,15 +43,15 @@
     "cat": "勉強",
     "icon": "🗒️",
     "name": "暗算",
-    "desc": "",
+    "desc": "すぐ消える数字を頭で計算",
     "url": "https://applers000.github.io/anzan-meijin/",
     "visible": true
   },
   {
     "cat": "勉強",
     "icon": "➗",
-    "name": "あまりのあるわりざん",
-    "desc": "わりざんたんけん",
+    "name": "あまりのあるわり算",
+    "desc": "わり算",
     "url": "https://applers000.github.io/division_/",
     "visible": true
   },
@@ -107,7 +107,7 @@
     "cat": "あたまの体そう",
     "icon": "⭐",
     "name": "迷路",
-    "desc": "",
+    "desc": "頭をやわらかくして考えよう",
     "url": "https://applers000.github.io/Maze_Workshop/",
     "visible": true
   },
