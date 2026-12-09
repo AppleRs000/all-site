@@ -22,42 +22,36 @@
 </head>
 <body>
 <header><h1>🍎 まなびとあそびの ひろば</h1><p>やりたいものを えらんでね</p></header>
-<main id="main"></main>
+<main id="main">よみこみ中…</main>
 <script>
-// ★ url の "" の中に、各サイトのアドレスを貼ってください
-const SITES = [
- {cat:"べんきょう", icon:"✖️", name:"かけ算の筆算", desc:"筆算のれんしゅう", url:"https://applers000.github.io/Long_multiplication/"},
- {cat:"べんきょう", icon:"✏️", name:"漢字べんきょう", desc:"ドリル・クイズ・書き順", url:""},
- {cat:"べんきょう", icon:"🧮", name:"そろばん", desc:"たまを動かして計算", url:""},
- {cat:"べんきょう", icon:"⌨️", name:"地名タイピング", desc:"地図をぬりながら入力", url:""},
- {cat:"あたまの体そう", icon:"🔷", name:"タングラム", desc:"図形パズル", url:""},
- {cat:"あたまの体そう", icon:"🤖", name:"ロボット迷路", desc:"矢印をならべてゴール", url:""},
- {cat:"あたまの体そう", icon:"🌀", name:"迷路", desc:"あそぶ・印刷する", url:""},
- {cat:"あたまの体そう", icon:"🧠", name:"ワーキングメモリ", desc:"数字をおぼえよう", url:""},
- {cat:"ゲーム", icon:"⚫", name:"リバーシ", desc:"2人で・CPUと", url:""},
- {cat:"ゲーム", icon:"🐶", name:"どうぶつ Hit&Blow", desc:"どうぶつをあてよう", url:""},
- {cat:"ゲーム", icon:"🟦", name:"ドット＆ボックス", desc:"陣地とりゲーム", url:""},
- {cat:"ゲーム", icon:"🎰", name:"ルーレット", desc:"3リール", url:""},
- {cat:"先生用", icon:"📚", name:"学習提出管理", desc:"宿題・ドリルの回収", url:"https://applers000.github.io/homework-scanner/"}
-];
-
-const main = document.getElementById("main");
-const grids = {};
-for (const s of SITES) {
-  if (!grids[s.cat]) {
-    const h = document.createElement("h2");
-    h.textContent = s.cat;
-    const g = document.createElement("div");
-    g.className = "grid";
-    main.append(h, g);
-    grids[s.cat] = g;
+fetch("sites.json?t=" + Date.now()).then(r => r.json()).then(SITES => {
+  const main = document.getElementById("main");
+  main.textContent = "";
+  const grids = {};
+  for (const s of SITES) {
+    if (s.visible === false) continue;
+    if (!grids[s.cat]) {
+      const h = document.createElement("h2");
+      h.textContent = s.cat;
+      const g = document.createElement("div");
+      g.className = "grid";
+      main.append(h, g);
+      grids[s.cat] = g;
+    }
+    const card = document.createElement(s.url ? "a" : "div");
+    card.className = "card" + (s.url ? "" : " soon");
+    if (s.url) card.href = s.url;
+    const icon = document.createElement("span"); icon.className = "icon"; icon.textContent = s.icon;
+    const box = document.createElement("span");
+    const n = document.createElement("div"); n.className = "name"; n.textContent = s.name;
+    const d = document.createElement("div"); d.className = "desc"; d.textContent = s.url ? s.desc : "じゅんび中";
+    box.append(n, d);
+    card.append(icon, box);
+    grids[s.cat].append(card);
   }
-  const card = document.createElement(s.url ? "a" : "div");
-  card.className = "card" + (s.url ? "" : " soon");
-  if (s.url) card.href = s.url;
-  card.innerHTML = `<span class="icon">${s.icon}</span><span><div class="name">${s.name}</div><div class="desc">${s.url ? s.desc : "じゅんび中"}</div></span>`;
-  grids[s.cat].append(card);
-}
+}).catch(() => {
+  document.getElementById("main").textContent = "よみこめませんでした。ページをひらきなおしてね。";
+});
 </script>
 </body>
 </html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>管理者画面</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Meiryo,"Hiragino Sans",sans-serif;background:#f3f4f6;color:#222}
+  main{max-width:960px;margin:auto;padding:16px}
+  h1{font-size:1.3rem}
+  section{background:#fff;border-radius:10px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px #0002}
+  label{display:block;font-size:.8rem;color:#555;margin:6px 0 2px}
+  input{width:100%;padding:7px;border:1px solid #bbb;border-radius:6px;font-size:.95rem}
+  .row{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  button{padding:8px 14px;border:0;border-radius:6px;background:#2563eb;color:#fff;font-size:.95rem;cursor:pointer;margin:6px 6px 0 0}
+  button.sub{background:#6b7280} button.del{background:#dc2626} button.small{padding:5px 9px;font-size:.8rem}
+  .item{border:1px solid #ddd;border-radius:8px;padding:10px;margin:10px 0;background:#fafafa}
+  .item.hidden{opacity:.55}
+  #msg{position:sticky;bottom:8px;padding:10px;border-radius:8px;background:#111;color:#fff;display:none}
+  .note{font-size:.8rem;color:#666;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<h1>🔧 管理者画面（サイトの追加・編集）</h1>
+
+<section>
+  <h2 style="font-size:1rem;margin:0">① GitHubの設定（この端末に保存されます）</h2>
+  <div class="row">
+    <div><label>ユーザー名</label><input id="owner" placeholder="applers000"></div>
+    <div><label>リポジトリ名（このまとめサイト）</label><input id="repo"></div>
+    <div><label>ブランチ</label><input id="branch" value="main"></div>
+  </div>
+  <label>アクセストークン（Fine-grained PAT）</label>
+  <input id="token" type="password" placeholder="github_pat_...">
+  <p class="note">このトークンが「鍵」です。持っている人だけが保存できます。作り方：GitHub → Settings → Developer settings → Fine-grained tokens → このリポジトリだけを選び、Contents を「Read and write」に。共用のタブレットでは使わないでください。</p>
+  <button id="load">② 読みこむ</button>
+  <button class="sub" id="forget">設定を消す</button>
+</section>
+
+<section id="editor" style="display:none">
+  <h2 style="font-size:1rem;margin:0">③ サイト一覧</h2>
+  <div id="list"></div>
+  <button id="add" class="sub">＋ サイトを追加</button>
+  <hr>
+  <button id="save">④ 保存して公開に反映</button>
+  <button class="sub" id="dl">JSONをダウンロード</button>
+  <p class="note">保存すると、1〜2分ほどで利用者の画面に反映されます。URLが空のサイトは「じゅんび中」と表示されます。</p>
+</section>
+<div id="msg"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let sites = [], sha = null;
+
+function msg(t, bad) {
+  const m = $("msg"); m.textContent = t; m.style.display = "block";
+  m.style.background = bad ? "#b91c1c" : "#166534";
+}
+// 設定の保存・復元
+for (const k of ["owner","repo","branch","token"]) {
+  const v = localStorage.getItem("portal_" + k); if (v) $(k).value = v;
+}
+function saveCfg() { for (const k of ["owner","repo","branch","token"]) localStorage.setItem("portal_" + k, $(k).value.trim()); }
+$("forget").onclick = () => { for (const k of ["owner","repo","branch","token"]) { localStorage.removeItem("portal_" + k); $(k).value = k==="branch"?"main":""; } msg("設定を消しました"); };
+
+function api(path, opt = {}) {
+  const url = `https://api.github.com/repos/${$("owner").value.trim()}/${$("repo").value.trim()}/contents/${path}`;
+  return fetch(url, { ...opt, headers: { Authorization: "Bearer " + $("token").value.trim(), Accept: "application/vnd.github+json", ...(opt.headers||{}) } });
+}
+const dec = b64 => decodeURIComponent(escape(atob(b64.replace(/\n/g, ""))));
+const enc = s => btoa(unescape(encodeURIComponent(s)));
+
+$("load").onclick = async () => {
+  saveCfg();
+  try {
+    const r = await api(`sites.json?ref=${encodeURIComponent($("branch").value.trim())}`);
+    if (r.status === 404) { sites = []; sha = null; msg("sites.json がまだありません。追加して保存すると作られます。"); }
+    else if (!r.ok) throw new Error(r.status === 401 ? "トークンが正しくありません" : "読みこみ失敗 (" + r.status + ")");
+    else { const j = await r.json(); sha = j.sha; sites = JSON.parse(dec(j.content)); msg("読みこみました（" + sites.length + "件）"); }
+    $("editor").style.display = "block"; render();
+  } catch (e) { msg(e.message, true); }
+};
+
+function render() {
+  const list = $("list"); list.textContent = "";
+  sites.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "item" + (s.visible === false ? " hidden" : "");
+    d.innerHTML = `
+      <div class="row">
+        <div><label>カテゴリ</label><input data-k="cat"></div>
+        <div><label>アイコン（絵文字）</label><input data-k="icon"></div>
+        <div><label>名前</label><input data-k="name"></div>
+        <div><label>せつめい</label><input data-k="desc"></div>
+      </div>
+      <label>URL（空なら「じゅんび中」）</label><input data-k="url" placeholder="https://...">
+      <label style="display:inline-flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" data-k="visible" style="width:auto"> 利用者の画面に表示する</label><br>
+      <button class="sub small" data-a="up">↑</button><button class="sub small" data-a="down">↓</button><button class="del small" data-a="del">削除</button>`;
+    d.querySelectorAll("input").forEach(inp => {
+      const k = inp.dataset.k;
+      if (k === "visible") { inp.checked = s.visible !== false; inp.onchange = () => { s.visible = inp.checked; d.classList.toggle("hidden", !inp.checked); }; }
+      else { inp.value = s[k] || ""; inp.oninput = () => s[k] = inp.value; }
+    });
+    d.querySelectorAll("button").forEach(b => b.onclick = () => {
+      const a = b.dataset.a;
+      if (a === "del") { if (!confirm("「" + (s.name||"") + "」を削除しますか？")) return; sites.splice(i, 1); }
+      if (a === "up" && i > 0) [sites[i-1], sites[i]] = [sites[i], sites[i-1]];
+      if (a === "down" && i < sites.length-1) [sites[i+1], sites[i]] = [sites[i], sites[i+1]];
+      render();
+    });
+    list.append(d);
+  });
+}
+$("add").onclick = () => { sites.push({cat: sites.length ? sites[sites.length-1].cat : "べんきょう", icon: "⭐", name: "", desc: "", url: "", visible: true}); render(); window.scrollTo(0, document.body.scrollHeight); };
+
+$("save").onclick = async () => {
+  saveCfg();
+  const body = { message: "サイト一覧を更新", content: enc(JSON.stringify(sites, null, 2) + "\n"), branch: $("branch").value.trim() };
+  if (sha) body.sha = sha;
+  try {
+    const r = await api("sites.json", { method: "PUT", body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status === 409 ? "他で更新されています。「読みこむ」からやり直してください" : "保存失敗 (" + r.status + ")：トークンの権限を確認してください");
+    sha = (await r.json()).content.sha;
+    msg("保存しました。1〜2分ほどで反映されます。");
+  } catch (e) { msg(e.message, true); }
+};
+$("dl").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(sites, null, 2)], {type: "application/json"}));
+  a.download = "sites.json"; a.click();
+};
+</script>
+</body>
+</html>

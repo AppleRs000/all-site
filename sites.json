@@ -1,0 +1,15 @@
+[
+  {"cat":"べんきょう","icon":"✖️","name":"かけ算の筆算","desc":"筆算のれんしゅう","url":"https://applers000.github.io/Long_multiplication/","visible":true},
+  {"cat":"べんきょう","icon":"✏️","name":"漢字べんきょう","desc":"ドリル・クイズ・書き順","url":"","visible":true},
+  {"cat":"べんきょう","icon":"🧮","name":"そろばん","desc":"たまを動かして計算","url":"","visible":true},
+  {"cat":"べんきょう","icon":"⌨️","name":"地名タイピング","desc":"地図をぬりながら入力","url":"https://applers000.github.io/typing/","visible":true},
+  {"cat":"べんきょう","icon":"➗","name":"あまりのあるわりざん","desc":"わりざんたんけん","url":"https://applers000.github.io/division_/","visible":true},
+  {"cat":"あたまの体そう","icon":"🔷","name":"タングラム","desc":"図形パズル","url":"","visible":true},
+  {"cat":"あたまの体そう","icon":"🤖","name":"ロボット迷路","desc":"矢印をならべてゴール","url":"","visible":true},
+  {"cat":"あたまの体そう","icon":"🌀","name":"迷路","desc":"あそぶ・印刷する","url":"","visible":true},
+  {"cat":"あたまの体そう","icon":"🧠","name":"ワーキングメモリ","desc":"数字をおぼえよう","url":"","visible":true},
+  {"cat":"ゲーム","icon":"⚫","name":"リバーシ","desc":"2人で・CPUと","url":"","visible":true},
+  {"cat":"ゲーム","icon":"🐶","name":"どうぶつ Hit&Blow","desc":"どうぶつをあてよう","url":"","visible":true},
+  {"cat":"ゲーム","icon":"🟦","name":"ドット＆ボックス","desc":"陣地とりゲーム","url":"","visible":true},
+  {"cat":"ゲーム","icon":"🎰","name":"ルーレット","desc":"3リール","url":"","visible":true}
+]
