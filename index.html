@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まなびとあそびの ひろば</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic",Meiryo,sans-serif;background:#fff8ec;color:#3a2f25}
+  header{text-align:center;padding:28px 16px 8px}
+  h1{margin:0;font-size:1.7rem}
+  main{max-width:900px;margin:auto;padding:0 16px 40px}
+  h2{font-size:1.15rem;margin:28px 0 12px}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .card{display:flex;gap:12px;align-items:center;padding:16px;border-radius:16px;background:#fff;border:2px solid #f0dcc0;color:inherit;text-decoration:none}
+  a.card:hover,a.card:focus-visible{border-color:#e8833a;transform:translateY(-2px)}
+  .icon{font-size:2rem}
+  .name{font-weight:bold}
+  .desc{font-size:.85rem;color:#75665a}
+  .soon{opacity:.5}
+</style>
+</head>
+<body>
+<header><h1>🍎 まなびとあそびの ひろば</h1><p>やりたいものを えらんでね</p></header>
+<main id="main"></main>
+<script>
+// ★ url の "" の中に、各サイトのアドレスを貼ってください
+const SITES = [
+ {cat:"べんきょう", icon:"✖️", name:"かけ算の筆算", desc:"筆算のれんしゅう", url:"https://applers000.github.io/Long_multiplication/"},
+ {cat:"べんきょう", icon:"✏️", name:"漢字べんきょう", desc:"ドリル・クイズ・書き順", url:""},
+ {cat:"べんきょう", icon:"🧮", name:"そろばん", desc:"たまを動かして計算", url:""},
+ {cat:"べんきょう", icon:"⌨️", name:"地名タイピング", desc:"地図をぬりながら入力", url:""},
+ {cat:"あたまの体そう", icon:"🔷", name:"タングラム", desc:"図形パズル", url:""},
+ {cat:"あたまの体そう", icon:"🤖", name:"ロボット迷路", desc:"矢印をならべてゴール", url:""},
+ {cat:"あたまの体そう", icon:"🌀", name:"迷路", desc:"あそぶ・印刷する", url:""},
+ {cat:"あたまの体そう", icon:"🧠", name:"ワーキングメモリ", desc:"数字をおぼえよう", url:""},
+ {cat:"ゲーム", icon:"⚫", name:"リバーシ", desc:"2人で・CPUと", url:""},
+ {cat:"ゲーム", icon:"🐶", name:"どうぶつ Hit&Blow", desc:"どうぶつをあてよう", url:""},
+ {cat:"ゲーム", icon:"🟦", name:"ドット＆ボックス", desc:"陣地とりゲーム", url:""},
+ {cat:"ゲーム", icon:"🎰", name:"ルーレット", desc:"3リール", url:""},
+ {cat:"先生用", icon:"📚", name:"学習提出管理", desc:"宿題・ドリルの回収", url:"https://applers000.github.io/homework-scanner/"}
+];
+
+const main = document.getElementById("main");
+const grids = {};
+for (const s of SITES) {
+  if (!grids[s.cat]) {
+    const h = document.createElement("h2");
+    h.textContent = s.cat;
+    const g = document.createElement("div");
+    g.className = "grid";
+    main.append(h, g);
+    grids[s.cat] = g;
+  }
+  const card = document.createElement(s.url ? "a" : "div");
+  card.className = "card" + (s.url ? "" : " soon");
+  if (s.url) card.href = s.url;
+  card.innerHTML = `<span class="icon">${s.icon}</span><span><div class="name">${s.name}</div><div class="desc">${s.url ? s.desc : "じゅんび中"}</div></span>`;
+  grids[s.cat].append(card);
+}
+</script>
+</body>
+</html>
