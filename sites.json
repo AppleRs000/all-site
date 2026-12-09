@@ -120,11 +120,11 @@
     "visible": true
   },
   {
-    "cat": "ゲーム",
-    "icon": "🎰",
-    "name": "ルーレット",
-    "desc": "3リール",
-    "url": "",
+    "cat": "あたまの体そう",
+    "icon": "👀",
+    "name": "ビジョントレーニング",
+    "desc": "数字を順番にタッチ",
+    "url": "https://applers000.github.io/Visual-training/",
     "visible": true
   }
 ]
