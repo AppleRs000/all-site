@@ -113,7 +113,7 @@
   },
   {
     "cat": "あたまの体そう",
-    "icon": "⭐",
+    "icon": "🚶‍♂️",
     "name": "迷路",
     "desc": "頭をやわらかくして考えよう",
     "url": "https://applers000.github.io/Maze_Workshop/",
@@ -136,11 +136,11 @@
     "visible": true
   },
   {
-    "cat": "勉強",
+    "cat": "あたまの体そう",
     "icon": "⭐",
-    "name": "",
+    "name": "しりとり",
     "desc": "",
-    "url": "",
+    "url": "https://applers000.github.io/Shiritori/",
     "visible": true
   }
 ]
