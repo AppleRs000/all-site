@@ -64,6 +64,14 @@
     "visible": true
   },
   {
+    "cat": "勉強",
+    "icon": "🏃",
+    "name": "つなぎ言葉",
+    "desc": "",
+    "url": "https://applers000.github.io/expression/",
+    "visible": true
+  },
+  {
     "cat": "あたまの体そう",
     "icon": "🔷",
     "name": "タングラム",
