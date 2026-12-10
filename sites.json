@@ -150,5 +150,13 @@
     "desc": "",
     "url": "https://applers000.github.io/Shiritori/",
     "visible": true
+  },
+  {
+    "cat": "勉強",
+    "icon": "🗣️",
+    "name": "主語・述語・修飾語",
+    "desc": "",
+    "url": "https://applers000.github.io/svm/",
+    "visible": true
   }
 ]
