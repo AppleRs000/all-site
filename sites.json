@@ -153,6 +153,14 @@
   },
   {
     "cat": "勉強",
+    "icon": "🧐",
+    "name": "短文読解",
+    "desc": "",
+    "url": "https://applers000.github.io/dokkai/",
+    "visible": true
+  },
+  {
+    "cat": "勉強",
     "icon": "🗣️",
     "name": "主語・述語・修飾語",
     "desc": "",
