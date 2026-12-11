@@ -166,5 +166,13 @@
     "desc": "",
     "url": "https://applers000.github.io/svm/",
     "visible": true
+  },
+  {
+    "cat": "勉強",
+    "icon": "⭐",
+    "name": "英語",
+    "desc": "英単語勉強",
+    "url": "https://applers000.github.io/English-Word/",
+    "visible": true
   }
 ]
