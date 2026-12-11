@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>楽しく考えよう！</title>
+<meta name="theme-color" content="#fff8ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="楽しく考えよう">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic",Meiryo,sans-serif;background:#fff8ec;color:#3a2f25}
@@ -52,6 +60,11 @@ fetch("sites.json?t=" + Date.now()).then(r => r.json()).then(SITES => {
 }).catch(() => {
   document.getElementById("main").textContent = "よみこめませんでした。ページをひらきなおしてね。";
 });
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>
