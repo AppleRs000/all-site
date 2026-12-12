@@ -198,5 +198,29 @@
     "desc": "",
     "url": "https://applers000.github.io/clock/",
     "visible": true
+  },
+  {
+    "cat": "勉強",
+    "icon": "🌕",
+    "name": "星と月",
+    "desc": "",
+    "url": "https://applers000.github.io/space/",
+    "visible": true
+  },
+  {
+    "cat": "勉強",
+    "icon": "🌱",
+    "name": "生き物と体",
+    "desc": "",
+    "url": "https://applers000.github.io/living-thing/",
+    "visible": true
+  },
+  {
+    "cat": "勉強",
+    "icon": "🔋",
+    "name": "回路つなぎ",
+    "desc": "",
+    "url": "https://applers000.github.io/circuit-connection/",
+    "visible": true
   }
 ]
