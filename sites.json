@@ -65,7 +65,7 @@
   },
   {
     "cat": "勉強・算数",
-    "icon": "+-×÷",
+    "icon": "+-×",
     "name": "マス計算",
     "desc": "たし算、ひき算、かけ算",
     "url": "https://applers000.github.io/10-10grid-math-drill/",
