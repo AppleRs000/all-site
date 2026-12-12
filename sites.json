@@ -174,5 +174,13 @@
     "desc": "英単語勉強",
     "url": "https://applers000.github.io/English-Word/",
     "visible": true
+  },
+  {
+    "cat": "勉強",
+    "icon": "🗺️",
+    "name": "地図記号",
+    "desc": "",
+    "url": "https://applers000.github.io/map-symbol/",
+    "visible": true
   }
 ]
