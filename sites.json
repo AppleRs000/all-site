@@ -222,5 +222,13 @@
     "desc": "",
     "url": "https://applers000.github.io/circuit-connection/",
     "visible": true
+  },
+  {
+    "cat": "勉強",
+    "icon": "⭐",
+    "name": "都道府県パズル",
+    "desc": "",
+    "url": "https://applers000.github.io/Prefecture-Puzzle/",
+    "visible": true
   }
 ]
