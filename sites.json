@@ -190,5 +190,13 @@
     "desc": "",
     "url": "https://applers000.github.io/unit/",
     "visible": true
+  },
+  {
+    "cat": "勉強",
+    "icon": "⭐",
+    "name": "時計",
+    "desc": "",
+    "url": "https://applers000.github.io/clock/",
+    "visible": true
   }
 ]
