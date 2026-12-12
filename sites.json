@@ -182,5 +182,13 @@
     "desc": "",
     "url": "https://applers000.github.io/map-symbol/",
     "visible": true
+  },
+  {
+    "cat": "勉強",
+    "icon": "⭐",
+    "name": "単位換算",
+    "desc": "",
+    "url": "https://applers000.github.io/unit/",
+    "visible": true
   }
 ]
