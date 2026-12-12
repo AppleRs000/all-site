@@ -3,7 +3,7 @@
     "cat": "勉強・国語",
     "icon": "🧐",
     "name": "短文読解",
-    "desc": "",
+    "desc": "短い文章問題をとこう",
     "url": "https://applers000.github.io/dokkai/",
     "visible": true
   },
@@ -27,7 +27,7 @@
     "cat": "勉強・国語",
     "icon": "🏃",
     "name": "つなぎ言葉",
-    "desc": "",
+    "desc": "4択問題",
     "url": "https://applers000.github.io/expression/",
     "visible": true
   },
@@ -35,15 +35,15 @@
     "cat": "勉強・国語",
     "icon": "🗣️",
     "name": "主語・述語・修飾語",
-    "desc": "",
+    "desc": "どれが主語？どれが述語？",
     "url": "https://applers000.github.io/svm/",
     "visible": true
   },
   {
     "cat": "勉強・国語",
-    "icon": "💫",
+    "icon": "👦",
     "name": "しりとり",
-    "desc": "",
+    "desc": "cpuとのしりとり",
     "url": "https://applers000.github.io/Shiritori/",
     "visible": true
   },
@@ -65,7 +65,7 @@
   },
   {
     "cat": "勉強・算数",
-    "icon": "⭐",
+    "icon": "+-×÷",
     "name": "マス計算",
     "desc": "たし算、ひき算、かけ算",
     "url": "https://applers000.github.io/10-10grid-math-drill/",
@@ -105,9 +105,9 @@
   },
   {
     "cat": "勉強・算数",
-    "icon": "⭐",
+    "icon": "🕰️",
     "name": "時計",
-    "desc": "",
+    "desc": "今何時？",
     "url": "https://applers000.github.io/clock/",
     "visible": true
   },
@@ -115,7 +115,7 @@
     "cat": "勉強・算数",
     "icon": "⭐",
     "name": "単位換算",
-    "desc": "",
+    "desc": "10cmは何mm？",
     "url": "https://applers000.github.io/unit/",
     "visible": true
   },
@@ -123,7 +123,7 @@
     "cat": "勉強・理科",
     "icon": "🔋",
     "name": "回路つなぎ",
-    "desc": "",
+    "desc": "電気をつけよう！",
     "url": "https://applers000.github.io/circuit-connection/",
     "visible": true
   },
@@ -131,7 +131,7 @@
     "cat": "勉強・理科",
     "icon": "🌱",
     "name": "生き物と体",
-    "desc": "",
+    "desc": "生き物はどうやって育つ？",
     "url": "https://applers000.github.io/living-thing/",
     "visible": true
   },
@@ -139,7 +139,7 @@
     "cat": "勉強・理科",
     "icon": "🌕",
     "name": "星と月",
-    "desc": "",
+    "desc": "星座と月の見え方",
     "url": "https://applers000.github.io/space/",
     "visible": true
   },
@@ -147,7 +147,7 @@
     "cat": "勉強・社会",
     "icon": "🗺️",
     "name": "地図記号",
-    "desc": "",
+    "desc": "学校の地図記号は？",
     "url": "https://applers000.github.io/map-symbol/",
     "visible": true
   },
@@ -155,13 +155,13 @@
     "cat": "勉強・社会",
     "icon": "🗾",
     "name": "都道府県パズル",
-    "desc": "",
+    "desc": "形を見て地図に当てはめよう",
     "url": "https://applers000.github.io/Prefecture-Puzzle/",
     "visible": true
   },
   {
     "cat": "勉強・英語",
-    "icon": "⭐",
+    "icon": "🔤",
     "name": "英語",
     "desc": "英単語勉強",
     "url": "https://applers000.github.io/English-Word/",
