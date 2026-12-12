@@ -1,38 +1,14 @@
 [
   {
-    "cat": "勉強",
-    "icon": "✖️",
-    "name": "かけ算の筆算",
-    "desc": "筆算のれんしゅう",
-    "url": "https://applers000.github.io/Long_multiplication/",
+    "cat": "勉強・国語",
+    "icon": "🧐",
+    "name": "短文読解",
+    "desc": "",
+    "url": "https://applers000.github.io/dokkai/",
     "visible": true
   },
   {
-    "cat": "勉強",
-    "icon": "✏️",
-    "name": "漢字べんきょう",
-    "desc": "ドリル・クイズ・書き順",
-    "url": "https://applers000.github.io/kanji-site/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "🧮",
-    "name": "そろばん",
-    "desc": "たまを動かして計算",
-    "url": "https://applers000.github.io/Abacus/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "⭐",
-    "name": "マス計算",
-    "desc": "たし算、ひき算、かけ算",
-    "url": "https://applers000.github.io/10-10grid-math-drill/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
+    "cat": "勉強・国語",
     "icon": "⌨️",
     "name": "地名タイピング",
     "desc": "地図をぬりながら入力",
@@ -40,31 +16,15 @@
     "visible": true
   },
   {
-    "cat": "勉強",
-    "icon": "🗒️",
-    "name": "暗算",
-    "desc": "すぐ消える数字を頭で計算",
-    "url": "https://applers000.github.io/anzan-meijin/",
+    "cat": "勉強・国語",
+    "icon": "✏️",
+    "name": "漢字べんきょう",
+    "desc": "ドリル・クイズ・書き順",
+    "url": "https://applers000.github.io/kanji-site/",
     "visible": true
   },
   {
-    "cat": "勉強",
-    "icon": "➗",
-    "name": "あまりのあるわり算",
-    "desc": "わり算",
-    "url": "https://applers000.github.io/division_/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "📖",
-    "name": "分数",
-    "desc": "3年生から6年生の分数を",
-    "url": "https://applers000.github.io/fraction-master/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
+    "cat": "勉強・国語",
     "icon": "🏃",
     "name": "つなぎ言葉",
     "desc": "",
@@ -72,7 +32,15 @@
     "visible": true
   },
   {
-    "cat": "勉強",
+    "cat": "勉強・国語",
+    "icon": "🗣️",
+    "name": "主語・述語・修飾語",
+    "desc": "",
+    "url": "https://applers000.github.io/svm/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・国語",
     "icon": "💫",
     "name": "しりとり",
     "desc": "",
@@ -80,11 +48,123 @@
     "visible": true
   },
   {
-    "cat": "あたまの体そう",
+    "cat": "勉強・算数",
+    "icon": "✖️",
+    "name": "かけ算の筆算",
+    "desc": "筆算のれんしゅう",
+    "url": "https://applers000.github.io/Long_multiplication/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・算数",
+    "icon": "🧮",
+    "name": "そろばん",
+    "desc": "たまを動かして計算",
+    "url": "https://applers000.github.io/Abacus/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・算数",
+    "icon": "⭐",
+    "name": "マス計算",
+    "desc": "たし算、ひき算、かけ算",
+    "url": "https://applers000.github.io/10-10grid-math-drill/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・算数",
+    "icon": "🗒️",
+    "name": "暗算",
+    "desc": "すぐ消える数字を頭で計算",
+    "url": "https://applers000.github.io/anzan-meijin/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・算数",
+    "icon": "➗",
+    "name": "あまりのあるわり算",
+    "desc": "わり算",
+    "url": "https://applers000.github.io/division_/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・算数",
+    "icon": "📖",
+    "name": "分数",
+    "desc": "3年生から6年生の分数を",
+    "url": "https://applers000.github.io/fraction-master/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・算数",
     "icon": "🔷",
     "name": "タングラム",
     "desc": "図形パズル",
     "url": "https://applers000.github.io/puzzle/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・算数",
+    "icon": "⭐",
+    "name": "時計",
+    "desc": "",
+    "url": "https://applers000.github.io/clock/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・算数",
+    "icon": "⭐",
+    "name": "単位換算",
+    "desc": "",
+    "url": "https://applers000.github.io/unit/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・理科",
+    "icon": "🔋",
+    "name": "回路つなぎ",
+    "desc": "",
+    "url": "https://applers000.github.io/circuit-connection/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・理科",
+    "icon": "🌱",
+    "name": "生き物と体",
+    "desc": "",
+    "url": "https://applers000.github.io/living-thing/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・理科",
+    "icon": "🌕",
+    "name": "星と月",
+    "desc": "",
+    "url": "https://applers000.github.io/space/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・社会",
+    "icon": "🗺️",
+    "name": "地図記号",
+    "desc": "",
+    "url": "https://applers000.github.io/map-symbol/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・社会",
+    "icon": "🗾",
+    "name": "都道府県パズル",
+    "desc": "",
+    "url": "https://applers000.github.io/Prefecture-Puzzle/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・英語",
+    "icon": "⭐",
+    "name": "英語",
+    "desc": "英単語勉強",
+    "url": "https://applers000.github.io/English-Word/",
     "visible": true
   },
   {
@@ -149,86 +229,6 @@
     "name": "ビジョントレーニング",
     "desc": "数字を順番にタッチ",
     "url": "https://applers000.github.io/Visual-training/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "🧐",
-    "name": "短文読解",
-    "desc": "",
-    "url": "https://applers000.github.io/dokkai/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "🗣️",
-    "name": "主語・述語・修飾語",
-    "desc": "",
-    "url": "https://applers000.github.io/svm/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "⭐",
-    "name": "英語",
-    "desc": "英単語勉強",
-    "url": "https://applers000.github.io/English-Word/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "🗺️",
-    "name": "地図記号",
-    "desc": "",
-    "url": "https://applers000.github.io/map-symbol/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "⭐",
-    "name": "単位換算",
-    "desc": "",
-    "url": "https://applers000.github.io/unit/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "⭐",
-    "name": "時計",
-    "desc": "",
-    "url": "https://applers000.github.io/clock/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "🌕",
-    "name": "星と月",
-    "desc": "",
-    "url": "https://applers000.github.io/space/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "🌱",
-    "name": "生き物と体",
-    "desc": "",
-    "url": "https://applers000.github.io/living-thing/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "🔋",
-    "name": "回路つなぎ",
-    "desc": "",
-    "url": "https://applers000.github.io/circuit-connection/",
-    "visible": true
-  },
-  {
-    "cat": "勉強",
-    "icon": "🗾",
-    "name": "都道府県パズル",
-    "desc": "",
-    "url": "https://applers000.github.io/Prefecture-Puzzle/",
     "visible": true
   }
 ]
