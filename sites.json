@@ -238,5 +238,13 @@
     "desc": "数字を順番にタッチ",
     "url": "https://applers000.github.io/Visual-training/",
     "visible": true
+  },
+  {
+    "cat": "あたまの体そう",
+    "icon": "🧱",
+    "name": "ブロック",
+    "desc": "並べたり数えたり",
+    "url": "https://applers000.github.io/block/",
+    "visible": true
   }
 ]
