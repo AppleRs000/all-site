@@ -230,5 +230,13 @@
     "desc": "数字を順番にタッチ",
     "url": "https://applers000.github.io/Visual-training/",
     "visible": true
+  },
+  {
+    "cat": "勉強・算数",
+    "icon": "➕➖",
+    "name": "足し算と引き算のひっさん",
+    "desc": "",
+    "url": "https://applers000.github.io/addition-subtraction/",
+    "visible": true
   }
 ]
