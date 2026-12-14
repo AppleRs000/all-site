@@ -1,5 +1,13 @@
 [
   {
+    "cat": "りんご",
+    "icon": "🍎",
+    "name": "りんごの品種",
+    "desc": "タイピングで覚えましょう！！",
+    "url": "https://applers000.github.io/apple/",
+    "visible": true
+  },
+  {
     "cat": "勉強・国語",
     "icon": "🧐",
     "name": "短文読解",
