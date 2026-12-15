@@ -254,5 +254,13 @@
     "desc": "並べたり数えたり",
     "url": "https://applers000.github.io/block/",
     "visible": true
+  },
+  {
+    "cat": "あたまの体そう",
+    "icon": "😑",
+    "name": "まちがいさがし",
+    "desc": "２つの絵を比べよう",
+    "url": "https://applers000.github.io/find-the-difference/",
+    "visible": true
   }
 ]
