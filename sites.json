@@ -136,6 +136,14 @@
     "visible": true
   },
   {
+    "cat": "勉強・算数",
+    "icon": "🧑‍💻",
+    "name": "計算プリントメーカー",
+    "desc": "自分で式を作成して自分で解こう！",
+    "url": "https://applers000.github.io/math-workshop/",
+    "visible": true
+  },
+  {
     "cat": "勉強・理科",
     "icon": "🔋",
     "name": "回路つなぎ",
@@ -261,14 +269,6 @@
     "name": "まちがいさがし",
     "desc": "２つの絵を比べよう",
     "url": "https://applers000.github.io/find-the-difference/",
-    "visible": true
-  },
-  {
-    "cat": "勉強・算数",
-    "icon": "🧑‍💻",
-    "name": "計算プリントメーカー",
-    "desc": "自分で式を作成して自分で解こう！",
-    "url": "https://applers000.github.io/math-workshop/",
     "visible": true
   }
 ]
