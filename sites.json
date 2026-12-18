@@ -262,5 +262,13 @@
     "desc": "２つの絵を比べよう",
     "url": "https://applers000.github.io/find-the-difference/",
     "visible": true
+  },
+  {
+    "cat": "勉強・社会",
+    "icon": "",
+    "name": "歴史人物クイズ",
+    "desc": "",
+    "url": "https://applers000.github.io/historical-figure/",
+    "visible": true
   }
 ]
