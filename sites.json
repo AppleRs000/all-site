@@ -185,18 +185,18 @@
   },
   {
     "cat": "勉強・社会",
-    "icon": "",
-    "name": "歴史人物クイズ",
-    "desc": "6年生で習う歴史人物クイズ",
-    "url": "https://applers000.github.io/historical-figure/",
-    "visible": true
-  },
-  {
-    "cat": "勉強・社会",
     "icon": "🌏",
     "name": "国旗クイズ",
     "desc": "世界の国旗を見てみよう",
     "url": "https://applers000.github.io/national-flag/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・社会",
+    "icon": "",
+    "name": "歴史人物クイズ",
+    "desc": "6年生で習う歴史人物クイズ",
+    "url": "https://applers000.github.io/historical-figure/",
     "visible": true
   },
   {
@@ -213,6 +213,14 @@
     "name": "迷路",
     "desc": "あそぶ・印刷する",
     "url": "https://applers000.github.io/Maze_Workshop/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・社会",
+    "icon": "🗺️",
+    "name": "地理クイズ",
+    "desc": "世界で一番高い山は？",
+    "url": "https://applers000.github.io/geography/",
     "visible": true
   },
   {
