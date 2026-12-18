@@ -184,6 +184,22 @@
     "visible": true
   },
   {
+    "cat": "勉強・社会",
+    "icon": "",
+    "name": "歴史人物クイズ",
+    "desc": "6年生で習う歴史人物クイズ",
+    "url": "https://applers000.github.io/historical-figure/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・社会",
+    "icon": "🌏",
+    "name": "国旗クイズ",
+    "desc": "世界の国旗を見てみよう",
+    "url": "https://applers000.github.io/national-flag/",
+    "visible": true
+  },
+  {
     "cat": "勉強・英語",
     "icon": "🔤",
     "name": "英語",
@@ -261,14 +277,6 @@
     "name": "まちがいさがし",
     "desc": "２つの絵を比べよう",
     "url": "https://applers000.github.io/find-the-difference/",
-    "visible": true
-  },
-  {
-    "cat": "勉強・社会",
-    "icon": "",
-    "name": "歴史人物クイズ",
-    "desc": "",
-    "url": "https://applers000.github.io/historical-figure/",
     "visible": true
   }
 ]
