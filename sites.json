@@ -217,6 +217,14 @@
   },
   {
     "cat": "勉強・社会",
+    "icon": "↔️",
+    "name": "歴史の並べかえ",
+    "desc": "歴史年表のならべかえ",
+    "url": "https://applers000.github.io/Chronological-sorting/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・社会",
     "icon": "🗺️",
     "name": "地理クイズ",
     "desc": "世界で一番高い山は？",
@@ -285,14 +293,6 @@
     "name": "まちがいさがし",
     "desc": "２つの絵を比べよう",
     "url": "https://applers000.github.io/find-the-difference/",
-    "visible": true
-  },
-  {
-    "cat": "勉強・社会",
-    "icon": "↔️",
-    "name": "歴史の並べかえ",
-    "desc": "歴史年表のならべかえ",
-    "url": "https://applers000.github.io/Chronological-sorting/",
     "visible": true
   }
 ]
