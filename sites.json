@@ -233,14 +233,6 @@
   },
   {
     "cat": "あたまの体そう",
-    "icon": "🚶‍♂️",
-    "name": "迷路",
-    "desc": "頭をやわらかくして考えよう",
-    "url": "https://applers000.github.io/Maze_Workshop/",
-    "visible": true
-  },
-  {
-    "cat": "あたまの体そう",
     "icon": "🟦",
     "name": "ドット＆ボックス",
     "desc": "陣地とりゲーム",
