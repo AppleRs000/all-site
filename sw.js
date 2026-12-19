@@ -1,5 +1,5 @@
 // 楽しく考えよう！ Service Worker
-const CACHE = 'all-site-v3';
+const CACHE = 'all-site-v4';
 const PRECACHE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -27,8 +27,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // sites.json / oyasumi.json（おやすみ設定）/ kinenbi.json（今日は何の日）は、いつも最新を読みにいく
-  if (/\/(sites|oyasumi|kinenbi)\.json$/.test(url.pathname)) {
+  // sites.json / oyasumi.json（おやすみ設定）/ kinenbi.json（今日は何の日）/ gyoji.json（今日の行事）は、いつも最新を読みにいく
+  if (/\/(sites|oyasumi|kinenbi|gyoji)\.json$/.test(url.pathname)) {
     e.respondWith(networkFirst(req, url.origin + url.pathname));
     return;
   }

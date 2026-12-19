@@ -58,6 +58,8 @@
   .today{background:#fff;color:#3a2f25;border:2px solid #f0dcc0;border-radius:16px;padding:12px 16px}
   .t-head{font-weight:bold;margin-bottom:4px}
   .t-body{font-size:.95rem}
+  .gy{background:#fff4d6;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:.95rem}
+  .gy b{display:block}
   main{max-width:900px;margin:auto;padding:0 16px 40px}
   h2{font-size:1.15rem;margin:28px 0 12px}
   .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
@@ -270,7 +272,7 @@ modal.addEventListener('click', e => { if (e.target === modal && !modal.dataset.
 addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden && !modal.dataset.lock) closeModal(); });
 
 /* ---------- 上の表示 ---------- */
-let KIN = {};
+let KIN = {}, GY = [];
 function renderHeader() {
   const hr = new Date().getHours();
   const g = hr < 11 ? 'おはよう' : hr < 17 ? 'こんにちは' : 'こんばんは';
@@ -289,6 +291,15 @@ function renderToday() {
   const box = $('today');
   if (!t) { box.hidden = true; return; }
   box.hidden = false; box.textContent = '';
+  const tom = ds(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)), td = ds(d);
+  GY.forEach(e => {
+    if (!e || typeof e.date !== 'string' || typeof e.name !== 'string') return;
+    const isToday = e.date === td, isTom = e.date === tom;
+    if (!isToday && !isTom) return;
+    box.append(h('div', {class:'gy'},
+      h('b', null, (typeof e.emoji === 'string' ? e.emoji + ' ' : '') + (isToday ? '今日は' : 'あしたは') + e.name + (isToday ? '！' : '！')),
+      typeof e.text === 'string' ? e.text : ''));
+  });
   box.append(h('div', {class:'t-head'}, '📅 ' + (d.getMonth()+1) + '月' + d.getDate() + '日　今日は何の日？'), h('div', {class:'t-body'}, t));
 }
 
@@ -498,9 +509,10 @@ $('btnName').addEventListener('click', () => askNick(null, true));
 applyTheme(); renderHeader();
 
 const loadJson = u => fetch(u + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
-Promise.all([loadJson('oyasumi.json'), loadJson('kinenbi.json')]).then(res => {
+Promise.all([loadJson('oyasumi.json'), loadJson('kinenbi.json'), loadJson('gyoji.json')]).then(res => {
   setRest(res[0]);
   KIN = res[1] || {};
+  GY = (res[2] && Array.isArray(res[2].events)) ? res[2].events : [];
   if (!PREVIEW) updateLogin();
   applyTheme(); renderHeader(); renderToday();
   if (PREVIEW) return;
