@@ -1,5 +1,5 @@
 // 楽しく考えよう！ Service Worker
-const CACHE = 'all-site-v2';
+const CACHE = 'all-site-v3';
 const PRECACHE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -13,7 +13,7 @@ self.addEventListener('activate', e => {
   );
 });
 
-// ネット優先、だめならキャッシュ（sites.json は ?t=... を無視して同じ1つのキャッシュに保存）
+// ネット優先、だめならキャッシュ（?t=... を無視して同じ1つのキャッシュに保存）
 function networkFirst(req, key) {
   return fetch(req).then(res => {
     if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
@@ -27,7 +27,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  if (url.pathname.endsWith('/sites.json')) {
+  // sites.json / oyasumi.json（おやすみ設定）/ kinenbi.json（今日は何の日）は、いつも最新を読みにいく
+  if (/\/(sites|oyasumi|kinenbi)\.json$/.test(url.pathname)) {
     e.respondWith(networkFirst(req, url.origin + url.pathname));
     return;
   }
