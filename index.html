@@ -13,25 +13,112 @@
 <meta name="apple-mobile-web-app-title" content="楽しく考えよう">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
+  :root{--bg:#fff8ec;--ink:#3a2f25;--bgimg:none;--patc:rgba(0,0,0,.07)}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic",Meiryo,sans-serif;background:#fff8ec;color:#3a2f25}
-  header{text-align:center;padding:28px 16px 8px}
+  body{margin:0;font-family:"UD デジタル 教科書体 N-R","UD デジタル 教科書体 NK-R","UD デジタル 教科書体 NP-R","UD Digi Kyokasho N-R","UD Digi Kyokasho NK-R","UD Digi Kyokasho NP-R","BIZ UDPGothic","Hiragino Maru Gothic ProN",Meiryo,sans-serif;background-color:var(--bg);background-image:var(--bgimg);background-attachment:fixed;color:var(--ink);min-height:100vh;transition:background-color .4s}
+
+  /* ---- 背景のかざり（もよう・ふってくるもの・季節の絵） ---- */
+  #pat,#fx,#fw,#deco{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0}
+  #fw{display:none;width:100%;height:100%}
+  #pat.dot{background-image:radial-gradient(circle,var(--patc) 9px,transparent 10px);background-size:44px 44px}
+  #pat.stripe{background-image:repeating-linear-gradient(90deg,var(--patc) 0 22px,transparent 22px 44px)}
+  #pat.check{background-image:conic-gradient(var(--patc) 25%,transparent 0 50%,var(--patc) 0 75%,transparent 0);background-size:56px 56px}
+  #pat.star{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpolygon points='30,8 35,23 51,23 38,33 43,48 30,39 17,48 22,33 9,23 25,23' fill='%23000' fill-opacity='.10'/%3E%3C/svg%3E")}
+  body.dark #pat.star{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpolygon points='30,8 35,23 51,23 38,33 43,48 30,39 17,48 22,33 9,23 25,23' fill='%23fff' fill-opacity='.28'/%3E%3C/svg%3E")}
+  .fall{position:absolute;top:0;animation:fall linear infinite;will-change:transform}
+  .fall>span{display:block;animation:sway ease-in-out infinite alternate}
+  @keyframes fall{from{transform:translateY(-12vh)}to{transform:translateY(112vh)}}
+  @keyframes sway{from{transform:translateX(-18px) rotate(-14deg)}to{transform:translateX(18px) rotate(14deg)}}
+  .wave{position:absolute;left:0;bottom:0;width:100%;overflow:hidden}
+  .wave svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:wv linear infinite}
+  @keyframes wv{to{transform:translateX(-50%)}}
+  .fish{position:absolute;left:0;font-size:28px;animation:swim linear infinite}
+  @keyframes swim{from{transform:translateX(-12vw)}to{transform:translateX(110vw)}}
+  .bfly{position:absolute;font-size:26px;animation:flit ease-in-out infinite alternate}
+  @keyframes flit{from{transform:translate(0,0) rotate(-8deg)}to{transform:translate(28vw,-10vh) rotate(8deg)}}
+  .twk{position:absolute;animation:twk ease-in-out infinite alternate}
+  @keyframes twk{from{opacity:.15}to{opacity:1}}
+  .rowdeco{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;font-size:30px;line-height:1;padding-bottom:4px;white-space:nowrap;overflow:hidden}
+  .moon{position:absolute;top:8px;right:8px;font-size:44px;filter:drop-shadow(0 0 14px rgba(255,240,170,.8))}
+  body.still #fx{display:none}
+  body.still #deco *{animation:none!important}
+
+  /* ---- ページ本体 ---- */
+  .wrap{position:relative;z-index:1;padding-bottom:110px}
+  header{text-align:center;padding:24px 16px 8px}
   h1{margin:0;font-size:1.7rem}
+  #greet{margin:6px 0 8px;font-size:1.05rem}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+  .chip{background:#fff;color:#3a2f25;border-radius:999px;padding:4px 12px;font-size:.85rem;border:2px solid #f0dcc0}
+  .btns{display:flex;gap:8px;justify-content:center;margin-top:8px}
+  .btn{font:inherit;cursor:pointer;border-radius:999px;border:2px solid #e8833a;background:#fff;color:#3a2f25;padding:8px 16px}
+  .btn.main{background:#e8833a;color:#fff}
+  .btn:hover,.btn:focus-visible{filter:brightness(.96)}
+  .box{max-width:900px;margin:10px auto 0;padding:0 16px}
+  .today{background:#fff;color:#3a2f25;border:2px solid #f0dcc0;border-radius:16px;padding:12px 16px}
+  .t-head{font-weight:bold;margin-bottom:4px}
+  .t-body{font-size:.95rem}
   main{max-width:900px;margin:auto;padding:0 16px 40px}
   h2{font-size:1.15rem;margin:28px 0 12px}
   .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-  .card{display:flex;gap:12px;align-items:center;padding:16px;border-radius:16px;background:#fff;border:2px solid #f0dcc0;color:inherit;text-decoration:none}
+  .card{display:flex;gap:12px;align-items:center;padding:16px;border-radius:16px;background:#fff;color:#3a2f25;border:2px solid #f0dcc0;text-decoration:none}
   a.card:hover,a.card:focus-visible{border-color:#e8833a;transform:translateY(-2px)}
   .icon{font-size:2rem}
   .name{font-weight:bold}
   .desc{font-size:.85rem;color:#75665a}
   .soon{opacity:.5}
+  footer{text-align:center;font-size:.8rem;opacity:.8;padding:0 16px 16px}
+
+  /* ---- ポップアップ ---- */
+  .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+  .modal[hidden]{display:none}
+  .sheet{background:#fff;color:#3a2f25;border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px}
+  .big{font-size:1.3rem;font-weight:bold;margin-bottom:8px}
+  .sub{font-size:.9rem;color:#75665a;margin:6px 0}
+  .stamp{display:inline-block;font-size:1.6rem;font-weight:bold;background:#fff1d6;border:3px dashed #e8833a;border-radius:16px;padding:8px 20px;margin:8px 0}
+  .new{background:#f3fbe9;border:2px solid #8fcf6a;border-radius:14px;padding:10px 12px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+  .bonus{text-align:center}
+  .bonus .btn.main{margin-top:10px}
+  .inp{font:inherit;width:100%;padding:10px 12px;border-radius:12px;border:2px solid #f0dcc0;margin-top:6px}
+  .mh{margin:0 0 4px;font-size:1.3rem}
+  .grp h3{font-size:1rem;margin:16px 0 6px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+  .opt{font:inherit;color:#3a2f25;cursor:pointer;background:#fff;border:2px solid #f0dcc0;border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:76px}
+  .opt.sel{border-color:#e8833a;background:#fff1d6}
+  .opt.lock{opacity:.5;cursor:not-allowed}
+  .oi{font-size:1.5rem;line-height:1.3}
+  .oi.sw{display:inline-block;width:28px;height:28px;border-radius:50%;border:2px solid #d8c8b0}
+  .on{font-size:.85rem;font-weight:bold}
+  .ol{font-size:.72rem}
+  .tg{display:block;margin:16px 0 4px;font-size:.95rem}
 </style>
 </head>
 <body>
-<header><h1>🍎 楽しく考えよう！</h1><p>やりたいものをえらぼう</p></header>
-<main id="main">よみこみ中…</main>
+<div id="pat" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+<canvas id="fw" aria-hidden="true"></canvas>
+<div id="deco" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <h1>🍎 楽しく考えよう！</h1>
+    <p id="greet"></p>
+    <div class="chips" id="chips"></div>
+    <div class="btns">
+      <button type="button" class="btn" id="btnKisekae">🎨 きせかえ</button>
+      <button type="button" class="btn" id="btnName">✏️ ニックネーム</button>
+    </div>
+  </header>
+  <div class="box"><section class="today" id="today" hidden></section></div>
+  <main id="main">よみこみ中…</main>
+  <footer>あそんだ日のきろくは、この たんまつ の中だけに ほぞんされるよ。</footer>
+</div>
+
+<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true" id="sheetBody"></div></div>
+
 <script>
+/* ===== カード一覧（sites.json から読みこみ） ===== */
 fetch("sites.json?t=" + Date.now()).then(r => r.json()).then(SITES => {
   const main = document.getElementById("main");
   main.textContent = "";
@@ -61,6 +148,368 @@ fetch("sites.json?t=" + Date.now()).then(r => r.json()).then(SITES => {
   document.getElementById("main").textContent = "よみこめませんでした。ページをひらきなおしてね。";
 });
 </script>
+
+<script>
+/* ===== ログインボーナス・連続日数・今日は何の日・きせかえ ===== */
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const KEY = 'allsite_v1';
+const PREVIEW = /[?&]preview=1/.test(location.search);   // ためし表示：きせかえを ぜんぶ使える（きろくはしない）
+const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- きせかえ一覧 ----------
+   day = 通算ログイン日数が この日になると使えるようになる。
+   ならびや日数は、ここを書きかえれば変えられます。 */
+const ITEMS = [
+  {id:'bg-red',    type:'bg',    name:'赤',            day:1,  bg:'#d9443c', ink:'#ffffff'},
+  {id:'bg-blue',   type:'bg',    name:'青',            day:5,  bg:'#2f6fd6', ink:'#ffffff'},
+  {id:'bg-pink',   type:'bg',    name:'ピンク',        day:10, bg:'#ffc2d9', ink:'#3a2f25'},
+  {id:'se-snow',   type:'season',name:'雪',            day:15, icon:'❄️'},
+  {id:'bg-green',  type:'bg',    name:'緑',            day:20, bg:'#a8e0a8', ink:'#1f3a22'},
+  {id:'pt-dot',    type:'pat',   name:'水玉',          day:25, icon:'🔵'},
+  {id:'se-sakura', type:'season',name:'桜',            day:30, icon:'🌸'},
+  {id:'bg-purple', type:'bg',    name:'むらさき',      day:35, bg:'#7b57c9', ink:'#ffffff'},
+  {id:'pt-star',   type:'pat',   name:'星',            day:40, icon:'⭐'},
+  {id:'se-momiji', type:'season',name:'紅葉',          day:45, icon:'🍁'},
+  {id:'bg-yellow', type:'bg',    name:'黄',            day:50, bg:'#ffe680', ink:'#3a2f25'},
+  {id:'se-sea',    type:'season',name:'海と波',        day:55, icon:'🌊'},
+  {id:'pt-stripe', type:'pat',   name:'しましま',      day:60, icon:'🦓'},
+  {id:'bg-orange', type:'bg',    name:'オレンジ',      day:65, bg:'#ffb760', ink:'#3a2f25'},
+  {id:'se-fire',   type:'season',name:'花火',          day:70, icon:'🎆'},
+  {id:'bg-sky',    type:'bg',    name:'水色',          day:75, bg:'#a8dcf5', ink:'#1d3a4a'},
+  {id:'se-tulip',  type:'season',name:'チューリップ畑',day:80, icon:'🌷'},
+  {id:'pt-check',  type:'pat',   name:'チェック',      day:85, icon:'🏁'},
+  {id:'se-moon',   type:'season',name:'お月見',        day:90, icon:'🌕'},
+  {id:'se-xmas',   type:'season',name:'クリスマス',    day:95, icon:'🎄'}
+];
+const TYPE_LABEL = {bg:'背景色', season:'季節デザイン', pat:'もよう'};
+
+/* ---------- 季節デザインの中身 ---------- */
+const SEASONS = {
+  'se-snow':  {fall:['❄️'], n:26, size:[14,30], dur:[8,16]},
+  'se-sakura':{fall:['🌸'], n:22, size:[14,26], dur:[9,16]},
+  'se-momiji':{fall:['🍁','🍂'], n:20, size:[18,30], dur:[8,15]},
+  'se-sea':   {bg:'linear-gradient(#cdeeff,#6cc1ee 70%,#3d9bd6)', base:'#6cc1ee', ink:'#103a55', deco:'sea'},
+  'se-fire':  {bg:'linear-gradient(#0b1030,#1d1b52)', base:'#0b1030', ink:'#ffffff', fw:true},
+  'se-tulip': {bg:'linear-gradient(#cdeeff,#fff8ec 80%)', base:'#fff8ec', ink:'#3a2f25', deco:'tulip'},
+  'se-moon':  {bg:'linear-gradient(#0d1b3d,#2a3f7a)', base:'#0d1b3d', ink:'#ffffff', deco:'moon'},
+  'se-xmas':  {bg:'linear-gradient(#1b5e3a,#0f3b24)', base:'#1b5e3a', ink:'#ffffff', fall:['❄️'], n:18, size:[14,26], dur:[9,15], deco:'xmas'}
+};
+
+/* ---------- ほぞんするデータ ---------- */
+const S = {nick:'', asked:false, days:0, last:'', streak:0, announced:0, bonusShown:'', bg:'', season:'', pat:'', fx:null};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) {}
+if (S.fx === null) S.fx = !reduce;
+if (PREVIEW) { S.days = 999; S.streak = 7; }
+const save = () => { if (PREVIEW) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+
+/* ---------- 日付の道具 ---------- */
+const pad = n => String(n).padStart(2, '0');
+const ds = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+const parse = s => { const a = s.split('-').map(Number); return new Date(a[0], a[1]-1, a[2], 12); };
+
+/* ---------- おやすみ設定（oyasumi.json） ---------- */
+const REST = {holidays:new Set(), ranges:[]};
+function setRest(o) {
+  if (!o) return;
+  const ok = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  (o.holidays || []).forEach(v => { if (ok(v)) REST.holidays.add(v); });
+  (o.rest || []).forEach(r => { if (r && ok(r.from) && ok(r.to)) REST.ranges.push({from:r.from, to:r.to}); });
+}
+function isRest(s) {
+  const w = parse(s).getDay();
+  if (w === 0 || w === 6) return true;
+  if (REST.holidays.has(s)) return true;
+  return REST.ranges.some(r => s >= r.from && s <= r.to);
+}
+
+/* ---------- ログインのきろく ---------- */
+function updateLogin() {
+  const today = ds(new Date());
+  if (S.last === today) return false;
+  if (S.last && today < S.last) return false;          // たんまつの日づけが もどっていたら数えない
+  let cont = false;
+  if (S.last) {
+    const gap = Math.round((parse(today) - parse(S.last)) / 86400000);
+    if (gap <= 400) {
+      cont = true;
+      const d = parse(S.last);
+      for (let i = 0; i < gap - 1; i++) {                // あいだの日が ぜんぶ「おやすみ」なら つづく
+        d.setDate(d.getDate() + 1);
+        if (!isRest(ds(d))) { cont = false; break; }
+      }
+    }
+  }
+  S.streak = cont ? S.streak + 1 : 1;
+  S.days += 1;
+  S.last = today;
+  save();
+  return true;
+}
+const nextItem = () => ITEMS.filter(i => i.day > S.days).sort((a,b) => a.day - b.day)[0];
+
+/* ---------- 画面をつくる道具 ---------- */
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const k in props) {
+    if (k === 'class') e.className = props[k];
+    else if (k.slice(0,2) === 'on') e.addEventListener(k.slice(2), props[k]);
+    else e.setAttribute(k, props[k]);
+  }
+  for (const c of kids.flat()) {
+    if (c == null) continue;
+    e.append(c.nodeType ? c : document.createTextNode(c));
+  }
+  return e;
+}
+const modal = $('modal'), sheet = $('sheetBody');
+function openModal(node, opt) { sheet.textContent = ''; sheet.append(node); modal.dataset.lock = (opt && opt.lock) ? '1' : ''; modal.hidden = false; }
+function closeModal() { modal.hidden = true; sheet.textContent = ''; modal.dataset.lock = ''; }
+modal.addEventListener('click', e => { if (e.target === modal && !modal.dataset.lock) closeModal(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden && !modal.dataset.lock) closeModal(); });
+
+/* ---------- 上の表示 ---------- */
+let KIN = {};
+function renderHeader() {
+  const hr = new Date().getHours();
+  const g = hr < 11 ? 'おはよう' : hr < 17 ? 'こんにちは' : 'こんばんは';
+  $('greet').textContent = (S.nick ? S.nick + 'さん、' : '') + g + '！';
+  const chips = $('chips'); chips.textContent = '';
+  const nx = nextItem();
+  chips.append(
+    h('span', {class:'chip'}, '🗓 通算 ' + S.days + '日目'),
+    h('span', {class:'chip'}, '🔥 れんぞく ' + S.streak + '日'),
+    h('span', {class:'chip'}, nx ? '🎁 つぎの きせかえまで あと' + (nx.day - S.days) + '日' : '🎉 きせかえ ぜんぶそろった！')
+  );
+}
+function renderToday() {
+  const d = new Date();
+  const t = KIN[pad(d.getMonth()+1) + '-' + pad(d.getDate())];
+  const box = $('today');
+  if (!t) { box.hidden = true; return; }
+  box.hidden = false; box.textContent = '';
+  box.append(h('div', {class:'t-head'}, '📅 ' + (d.getMonth()+1) + '月' + d.getDate() + '日　今日は何の日？'), h('div', {class:'t-body'}, t));
+}
+
+/* ---------- ログインボーナス ---------- */
+function showBonus() {
+  const newly = ITEMS.filter(i => i.day <= S.days && i.day > S.announced);
+  S.announced = Math.max(S.announced, S.days);
+  S.bonusShown = ds(new Date());
+  save();
+  const nx = nextItem();
+  const kids = [
+    h('div', {class:'big'}, '🎁 ログインボーナス！'),
+    h('p', null, (S.nick ? S.nick + 'さん、' : '') + 'きょうも ひらいてくれて ありがとう！'),
+    h('div', {class:'stamp'}, '通算 ' + S.days + '日目'),
+    h('p', null, '🔥 れんぞく ' + S.streak + '日')
+  ];
+  if (newly.length) {
+    for (const it of newly) {
+      kids.push(h('div', {class:'new'},
+        '🎉 あたらしい きせかえ！', h('b', null, TYPE_LABEL[it.type] + '「' + it.name + '」'),
+        h('button', {type:'button', class:'btn', onclick: () => { S[it.type] = it.id; save(); applyTheme(); renderHeader(); closeModal(); }}, 'つかってみる')));
+    }
+  } else if (nx) {
+    kids.push(h('p', {class:'sub'}, 'つぎの きせかえ「' + nx.name + '」まで あと' + (nx.day - S.days) + '日'));
+  } else {
+    kids.push(h('p', {class:'sub'}, 'きせかえは ぜんぶそろったよ！すごい！'));
+  }
+  kids.push(h('button', {type:'button', class:'btn main', onclick: closeModal}, 'OK'));
+  openModal(h('div', {class:'bonus'}, kids));
+}
+
+/* ---------- なまえ ---------- */
+function askNick(done, editing) {
+  const inp = h('input', {type:'text', maxlength:'8', class:'inp', placeholder:'ニックネーム（8もじまで）', autocomplete:'off'});
+  inp.value = S.nick;
+  const finish = () => { S.asked = true; save(); closeModal(); renderHeader(); if (done) done(); };
+  const ok = h('button', {type:'button', class:'btn main', onclick: () => { S.nick = inp.value.trim().slice(0, 8); finish(); }}, 'OK');
+  const later = h('button', {type:'button', class:'btn', onclick: finish}, editing ? 'やめる' : 'あとで');
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') ok.click(); });
+  openModal(h('div', null,
+    h('div', {class:'big'}, '✏️ ニックネームを おしえてね'),
+    h('p', {class:'sub'}, '本名ではなく、ニックネームにしようね。この たんまつ の中だけに ほぞんされるよ。'),
+    inp,
+    h('div', {class:'row'}, later, ok)), {lock:true});
+}
+
+/* ---------- きせかえ画面 ---------- */
+function openKisekae() {
+  const root = h('div');
+  function group(title, type, noneLabel) {
+    const row = h('div', {class:'opts'});
+    const list = [{id:'', name:noneLabel, day:0, icon:'◻️'}].concat(ITEMS.filter(i => i.type === type));
+    for (const it of list) {
+      const locked = S.days < it.day;
+      const b = h('button', {type:'button', class:'opt' + (S[type] === it.id ? ' sel' : '') + (locked ? ' lock' : '')});
+      const ic = h('span', {class:'oi'});
+      if (type === 'bg') { ic.classList.add('sw'); ic.style.background = it.id ? it.bg : '#fff8ec'; }
+      else ic.textContent = it.icon;
+      b.append(ic, h('span', {class:'on'}, it.name));
+      if (locked) { b.append(h('span', {class:'ol'}, '🔒 あと' + (it.day - S.days) + '日')); b.setAttribute('aria-disabled', 'true'); }
+      b.addEventListener('click', () => { if (locked) return; S[type] = it.id; save(); applyTheme(); draw(); });
+      row.append(b);
+    }
+    return h('div', {class:'grp'}, h('h3', null, title), row);
+  }
+  function draw() {
+    root.textContent = '';
+    const cb = h('input', {type:'checkbox'});
+    cb.checked = !!S.fx;
+    cb.addEventListener('change', () => { S.fx = cb.checked; save(); applyTheme(); });
+    root.append(
+      h('h2', {class:'mh'}, '🎨 きせかえ'),
+      h('p', {class:'sub'}, 'ログインして 日数がふえると、つかえるものが ふえるよ。'),
+      group('背景色', 'bg', 'ふつう'),
+      group('季節デザイン', 'season', 'なし'),
+      group('もよう', 'pat', 'なし'),
+      h('label', {class:'tg'}, cb, ' うごくかざり（ふってくるもの・うごくもの）'),
+      h('div', {class:'row'},
+        h('button', {type:'button', class:'btn', onclick: () => { S.bg = ''; S.season = ''; S.pat = ''; save(); applyTheme(); draw(); }}, 'もとにもどす'),
+        h('button', {type:'button', class:'btn main', onclick: closeModal}, 'とじる'))
+    );
+  }
+  draw();
+  openModal(root);
+}
+
+/* ---------- きせかえを画面に反映 ---------- */
+function unl(id) { const it = ITEMS.find(i => i.id === id); return it && S.days >= it.day ? it : null; }
+function applyTheme() {
+  const r = document.documentElement;
+  let bg = '#fff8ec', ink = '#3a2f25', img = 'none';
+  const b = unl(S.bg); if (b) { bg = b.bg; ink = b.ink; }
+  const si = unl(S.season); const se = si ? SEASONS[si.id] : null;
+  if (se && se.bg) { img = se.bg; bg = se.base; ink = se.ink; }
+  const dark = ink === '#ffffff';
+  r.style.setProperty('--bg', bg);
+  r.style.setProperty('--ink', ink);
+  r.style.setProperty('--bgimg', img);
+  r.style.setProperty('--patc', dark ? 'rgba(255,255,255,.15)' : 'rgba(0,0,0,.07)');
+  document.body.classList.toggle('dark', dark);
+  document.body.classList.toggle('still', !S.fx);
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', bg);
+  const p = unl(S.pat); $('pat').className = p ? p.id.replace('pt-', '') : '';
+  stopFW(); $('fx').textContent = ''; $('deco').textContent = '';
+  if (se) {
+    if (se.fall && S.fx) makeFall(se);
+    if (se.deco) buildDeco(se.deco);
+    if (se.fw && S.fx) startFW();
+  }
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+function makeFall(se) {
+  const fx = $('fx');
+  for (let i = 0; i < se.n; i++) {
+    const out = h('span', {class:'fall'}, h('span', null, se.fall[i % se.fall.length]));
+    out.style.left = rnd(0, 100) + 'vw';
+    out.style.fontSize = rnd(se.size[0], se.size[1]) + 'px';
+    const d = rnd(se.dur[0], se.dur[1]), s = rnd(3, 6);
+    out.style.animationDuration = d + 's';
+    out.style.animationDelay = (-rnd(0, d)) + 's';
+    out.firstChild.style.animationDuration = s + 's';
+    out.firstChild.style.animationDelay = (-rnd(0, s)) + 's';
+    fx.append(out);
+  }
+}
+function wave(color, sec, hgt) {
+  const w = h('div', {class:'wave'});
+  w.style.height = hgt + 'px';
+  w.innerHTML = '<svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 50 Q150 0 300 50 T600 50 T900 50 T1200 50 V100 H0Z" fill="' + color + '"/></svg>';
+  w.firstChild.style.animationDuration = sec + 's';
+  return w;
+}
+function buildDeco(kind) {
+  const d = $('deco');
+  if (kind === 'sea') {
+    d.append(wave('rgba(255,255,255,.45)', 12, 90), wave('rgba(255,255,255,.7)', 8, 60));
+    for (let i = 0; i < 3; i++) {
+      const f = h('span', {class:'fish'}, '🐟');
+      f.style.bottom = (60 + i * 55) + 'px';
+      f.style.animationDuration = rnd(16, 26) + 's';
+      f.style.animationDelay = (-rnd(0, 20)) + 's';
+      d.append(f);
+    }
+  } else if (kind === 'tulip') {
+    d.append(h('div', {class:'rowdeco'}, ['🌷','🌷','🌱','🌷','🌷','🌱','🌷','🌷','🌷','🌱']));
+    for (let i = 0; i < 3; i++) {
+      const b = h('span', {class:'bfly'}, '🦋');
+      b.style.left = rnd(5, 60) + 'vw'; b.style.top = rnd(35, 75) + 'vh';
+      b.style.animationDuration = rnd(5, 9) + 's';
+      d.append(b);
+    }
+  } else if (kind === 'moon') {
+    d.append(h('div', {class:'moon'}, '🌕'));
+    d.append(h('div', {class:'rowdeco'}, ['🌾','🐇','🌾','🌾','🌾','🌾','🐇','🌾','🌾']));
+    for (let i = 0; i < 9; i++) {
+      const t = h('span', {class:'twk'}, '✨');
+      t.style.left = rnd(3, 90) + 'vw'; t.style.top = rnd(3, 55) + 'vh';
+      t.style.fontSize = rnd(12, 22) + 'px';
+      t.style.animationDuration = rnd(1.5, 3.5) + 's';
+      t.style.animationDelay = (-rnd(0, 3)) + 's';
+      d.append(t);
+    }
+  } else if (kind === 'xmas') {
+    d.append(h('div', {class:'rowdeco'}, ['🎄','🎁','⛄','🎄','🎁','⛄','🎄','🎁']));
+  }
+}
+
+/* ---------- 花火（canvas） ---------- */
+let fwRaf = 0;
+addEventListener('resize', () => { const c = $('fw'); c.width = innerWidth; c.height = innerHeight; });
+function stopFW() {
+  if (fwRaf) cancelAnimationFrame(fwRaf);
+  fwRaf = 0;
+  const c = $('fw'); c.style.display = 'none';
+  const x = c.getContext('2d'); if (x) x.clearRect(0, 0, c.width, c.height);
+}
+function startFW() {
+  const c = $('fw'), x = c.getContext('2d');
+  c.style.display = 'block'; c.width = innerWidth; c.height = innerHeight;
+  let ps = [], next = 0;
+  function frame(t) {
+    if (t > next) {
+      const cx = innerWidth * rnd(.15, .85), cy = innerHeight * rnd(.1, .5), hue = rnd(0, 360);
+      for (let i = 0; i < 40; i++) {
+        const a = Math.PI * 2 * i / 40, v = rnd(2, 4.5);
+        ps.push({x:cx, y:cy, vx:Math.cos(a) * v, vy:Math.sin(a) * v, l:1, h:hue});
+      }
+      next = t + rnd(900, 1800);
+    }
+    x.clearRect(0, 0, c.width, c.height);
+    ps = ps.filter(p => p.l > 0);
+    for (const p of ps) {
+      p.x += p.vx; p.y += p.vy; p.vy += .04; p.vx *= .985; p.l -= .012;
+      x.globalAlpha = Math.max(p.l, 0);
+      x.fillStyle = 'hsl(' + p.h + ',90%,65%)';
+      x.beginPath(); x.arc(p.x, p.y, 2.5, 0, 6.283); x.fill();
+    }
+    x.globalAlpha = 1;
+    fwRaf = requestAnimationFrame(frame);
+  }
+  fwRaf = requestAnimationFrame(frame);
+}
+
+/* ---------- はじまり ---------- */
+$('btnKisekae').addEventListener('click', openKisekae);
+$('btnName').addEventListener('click', () => askNick(null, true));
+applyTheme(); renderHeader();
+
+const loadJson = u => fetch(u + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+Promise.all([loadJson('oyasumi.json'), loadJson('kinenbi.json')]).then(res => {
+  setRest(res[0]);
+  KIN = res[1] || {};
+  if (!PREVIEW) updateLogin();
+  applyTheme(); renderHeader(); renderToday();
+  if (PREVIEW) return;
+  const after = () => { if (S.bonusShown !== ds(new Date())) showBonus(); };
+  if (!S.asked && !S.nick) askNick(after); else after();
+});
+})();
+</script>
+
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
