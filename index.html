@@ -15,7 +15,7 @@
 <style>
   :root{--bg:#fff8ec;--ink:#3a2f25;--bgimg:none;--patc:rgba(0,0,0,.07)}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"UD デジタル 教科書体 N-R","UD デジタル 教科書体 NK-R","UD デジタル 教科書体 NP-R","UD Digi Kyokasho N-R","UD Digi Kyokasho NK-R","UD Digi Kyokasho NP-R","BIZ UDPGothic","Hiragino Maru Gothic ProN",Meiryo,sans-serif;background-color:var(--bg);background-image:var(--bgimg);background-attachment:fixed;color:var(--ink);min-height:100vh;transition:background-color .4s}
+  body{margin:0;font-family:"UD デジタル 教科書体 N-R","UD デジタル 教科書体 NK-R","UD デジタル 教科書体 NP-R","UD Digi Kyokasho N-R","UD Digi Kyokasho NK-R","UD Digi Kyokasho NP-R","BIZ UDPGothic","Hiragino Maru Gothic ProN",Meiryo,sans-serif;background-color:var(--bg);background-image:var(--bgimg);background-attachment:fixed;background-size:cover;background-position:center;color:var(--ink);min-height:100vh;transition:background-color .4s}
 
   /* ---- 背景のかざり（もよう・ふってくるもの・季節の絵） ---- */
   #pat,#fx,#fw,#deco{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0}
@@ -44,6 +44,10 @@
   body.still #deco *{animation:none!important}
 
   /* ---- ページ本体 ---- */
+  body.photo h1,body.photo #greet,body.photo footer{text-shadow:0 1px 5px rgba(0,0,0,.75)}
+  .rules{margin:8px 0;padding-left:20px;font-size:.92rem;line-height:1.6}
+  .mypv{height:120px;border-radius:12px;border:2px solid #d8c8b0;background-size:cover;background-position:center}
+  .oi.ph{display:inline-block;width:40px;height:40px;border-radius:10px;border:2px solid #d8c8b0;background-size:cover;background-position:center}
   .wrap{position:relative;z-index:1;padding-bottom:110px}
   header{text-align:center;padding:24px 16px 8px}
   h1{margin:0;font-size:1.7rem}
@@ -183,9 +187,18 @@ const ITEMS = [
   {id:'se-tulip',  type:'season',name:'チューリップ畑',day:80, icon:'🌷'},
   {id:'pt-check',  type:'pat',   name:'チェック',      day:85, icon:'🏁'},
   {id:'se-moon',   type:'season',name:'お月見',        day:90, icon:'🌕'},
-  {id:'se-xmas',   type:'season',name:'クリスマス',    day:95, icon:'🎄'}
+  {id:'se-xmas',   type:'season',name:'クリスマス',    day:95, icon:'🎄'},
+  /* りんごの写真は、さいしょから ぜんぶ つかえます（day:0） */
+  {id:'ph-1', type:'photo', name:'あおぞら',   day:0, img:'ringo1.jpg'},
+  {id:'ph-2', type:'photo', name:'ひなた',     day:0, img:'ringo2.jpg'},
+  {id:'ph-3', type:'photo', name:'しゅうかく', day:0, img:'ringo3.jpg'},
+  {id:'ph-4', type:'photo', name:'あめあがり', day:0, img:'ringo4.jpg'},
+  {id:'ph-5', type:'photo', name:'りんごの木', day:0, img:'ringo5.jpg'},
+  {id:'ph-6', type:'photo', name:'りんご畑',   day:0, img:'ringo6.jpg'},
+  /* じぶんの写真：通算ログインが この日数になると使えます（日数は oyasumi.json の jibun_shashin でも変えられます） */
+  {id:'ph-mine', type:'photo', name:'じぶんの写真', day:50, icon:'📷', mine:true}
 ];
-const TYPE_LABEL = {bg:'背景色', season:'季節デザイン', pat:'もよう'};
+const TYPE_LABEL = {bg:'背景色', season:'季節デザイン', pat:'もよう', photo:'りんごの写真'};
 
 /* ---------- 季節デザインの中身 ---------- */
 const SEASONS = {
@@ -200,7 +213,7 @@ const SEASONS = {
 };
 
 /* ---------- ほぞんするデータ ---------- */
-const S = {nick:'', asked:false, days:0, last:'', streak:0, announced:0, bonusShown:'', bg:'', season:'', pat:'', fx:null};
+const S = {nick:'', asked:false, days:0, last:'', streak:0, announced:0, bonusShown:'', bg:'', season:'', pat:'', photo:'', fx:null};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) {}
 if (S.fx === null) S.fx = !reduce;
 if (PREVIEW) { S.days = 999; S.streak = 7; }
@@ -213,10 +226,16 @@ const parse = s => { const a = s.split('-').map(Number); return new Date(a[0], a
 
 /* ---------- おやすみ設定（oyasumi.json） ---------- */
 const REST = {holidays:new Set(), ranges:[]};
+const MY = {on:true};   // じぶんの写真を つかえるか（oyasumi.json の jibun_shashin で切りかえ）
 function setRest(o) {
   if (!o) return;
   const ok = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
   (o.holidays || []).forEach(v => { if (ok(v)) REST.holidays.add(v); });
+  const js = o.jibun_shashin;
+  if (js && typeof js === 'object') {
+    if (js.on === false) MY.on = false;
+    if (Number.isInteger(js.day) && js.day >= 1 && js.day <= 999) ITEMS.find(i => i.mine).day = js.day;
+  }
   (o.rest || []).forEach(r => { if (r && ok(r.from) && ok(r.to)) REST.ranges.push({from:r.from, to:r.to}); });
 }
 function isRest(s) {
@@ -249,7 +268,7 @@ function updateLogin() {
   save();
   return true;
 }
-const nextItem = () => ITEMS.filter(i => i.day > S.days).sort((a,b) => a.day - b.day)[0];
+const nextItem = () => ITEMS.filter(i => i.day > S.days && !(i.mine && !MY.on)).sort((a,b) => a.day - b.day)[0];
 
 /* ---------- 画面をつくる道具 ---------- */
 function h(tag, props, ...kids) {
@@ -305,7 +324,7 @@ function renderToday() {
 
 /* ---------- ログインボーナス ---------- */
 function showBonus() {
-  const newly = ITEMS.filter(i => i.day <= S.days && i.day > S.announced);
+  const newly = ITEMS.filter(i => i.day <= S.days && i.day > S.announced && !(i.mine && !MY.on));
   S.announced = Math.max(S.announced, S.days);
   S.bonusShown = ds(new Date());
   save();
@@ -320,7 +339,7 @@ function showBonus() {
     for (const it of newly) {
       kids.push(h('div', {class:'new'},
         '🎉 あたらしい きせかえ！', h('b', null, TYPE_LABEL[it.type] + '「' + it.name + '」'),
-        h('button', {type:'button', class:'btn', onclick: () => { S[it.type] = it.id; save(); applyTheme(); renderHeader(); closeModal(); }}, 'つかってみる')));
+        h('button', {type:'button', class:'btn', onclick: () => { if (it.mine) { openMine(); return; } S[it.type] = it.id; save(); applyTheme(); renderHeader(); closeModal(); }}, it.mine ? 'えらんでみる' : 'つかってみる')));
     }
   } else if (nx) {
     kids.push(h('p', {class:'sub'}, 'つぎの きせかえ「' + nx.name + '」まで あと' + (nx.day - S.days) + '日'));
@@ -346,21 +365,84 @@ function askNick(done, editing) {
     h('div', {class:'row'}, later, ok)), {lock:true});
 }
 
+/* ---------- じぶんの写真 ---------- */
+function openMine() {
+  const msg = h('p', {class:'sub'});
+  const file = h('input', {type:'file', accept:'image/*', hidden:'hidden'});
+  const cb = h('input', {type:'checkbox'});
+  const pick = h('button', {type:'button', class:'btn main', disabled:'disabled', onclick: () => file.click()}, '📷 しゃしんを えらぶ');
+  cb.addEventListener('change', () => { if (cb.checked) pick.removeAttribute('disabled'); else pick.setAttribute('disabled', 'disabled'); });
+  const rules = [
+    '自分や友だちの「顔」が うつっている しゃしんは えらばないよ。',
+    '名前・名札・学校の名前・家のばしょ・制服 などが 見える しゃしんは えらばないよ。',
+    'ほかの人が いやな気もちに なる しゃしんや、こわい しゃしんは えらばないよ。',
+    '自分で とった しゃしんだけ えらぼう。ネットで 見つけた しゃしんや、人の絵は つかわないよ。',
+    'しゃしんは、この たんまつ の中だけに ほぞんされるよ。どこにも 送られないよ。',
+    '先生が この きのうを とめることも あるよ。'
+  ];
+  const kids = [
+    h('h2', {class:'mh'}, '📷 じぶんの写真'),
+    h('p', {class:'sub'}, 'えらぶ まえに、やくそくを よんでね。おうちの人といっしょに えらぶと あんしんだよ。'),
+    h('ul', {class:'rules'}, rules.map(t => h('li', null, t))),
+    h('label', {class:'tg'}, cb, ' ぜんぶ よんだよ。だいじょうぶな しゃしんを えらぶよ。')
+  ];
+  if (MYURL) {
+    const pv = h('div', {class:'mypv'}); pv.style.backgroundImage = 'url("' + MYURL + '")';
+    kids.push(h('p', {class:'sub'}, 'いま ほぞんされている しゃしん：'), pv);
+  }
+  const row = h('div', {class:'row'});
+  row.append(h('button', {type:'button', class:'btn', onclick: openKisekae}, 'もどる'));
+  if (MYURL) {
+    row.append(h('button', {type:'button', class:'btn', onclick: () => { saveMy(''); if (S.photo === 'ph-mine') { S.photo = ''; save(); } applyTheme(); openKisekae(); }}, '🗑 けす'));
+    if (S.photo !== 'ph-mine') row.append(h('button', {type:'button', class:'btn', onclick: () => { S.photo = 'ph-mine'; S.bg = ''; S.season = ''; save(); applyTheme(); openKisekae(); }}, 'この しゃしんを つかう'));
+  }
+  row.append(pick);
+  kids.push(msg, row, file);
+  file.addEventListener('change', () => {
+    const f = file.files && file.files[0]; file.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { msg.textContent = 'しゃしんを えらんでね。'; return; }
+    if (f.size > 40 * 1024 * 1024) { msg.textContent = 'しゃしんが 大きすぎるよ。べつの しゃしんを えらんでね。'; return; }
+    const url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => {
+      try {
+        const k = Math.min(1, 1200 / Math.max(im.naturalWidth, im.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);   // かきなおすので、いちじょうほう（ばしょなど）は のこらない
+        let q = .72, u = c.toDataURL('image/jpeg', q);
+        while (u.length > 900000 && q > .35) { q -= .12; u = c.toDataURL('image/jpeg', q); }
+        if (!/^data:image\/jpeg;base64,/.test(u) || u.length > 1400000) throw new Error('big');
+        if (!saveMy(u)) { msg.textContent = 'ほぞんできなかったよ。べつの しゃしんで ためしてね。'; return; }
+        S.photo = 'ph-mine'; S.bg = ''; S.season = ''; save(); applyTheme(); openKisekae();
+      } catch (e) { msg.textContent = 'この しゃしんは つかえなかったよ。べつの しゃしんで ためしてね。'; }
+      finally { URL.revokeObjectURL(url); }
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); msg.textContent = 'この しゃしんは ひらけなかったよ。べつの しゃしんで ためしてね。'; };
+    im.src = url;
+  });
+  openModal(h('div', null, kids));
+}
+
 /* ---------- きせかえ画面 ---------- */
 function openKisekae() {
   const root = h('div');
   function group(title, type, noneLabel) {
     const row = h('div', {class:'opts'});
-    const list = [{id:'', name:noneLabel, day:0, icon:'◻️'}].concat(ITEMS.filter(i => i.type === type));
+    const list = [{id:'', name:noneLabel, day:0, icon:'◻️'}].concat(ITEMS.filter(i => i.type === type && !(i.mine && !MY.on)));
     for (const it of list) {
       const locked = S.days < it.day;
       const b = h('button', {type:'button', class:'opt' + (S[type] === it.id ? ' sel' : '') + (locked ? ' lock' : '')});
       const ic = h('span', {class:'oi'});
       if (type === 'bg') { ic.classList.add('sw'); ic.style.background = it.id ? it.bg : '#fff8ec'; }
+      else if (type === 'photo' && it.id && !(it.mine && !MYURL)) { ic.classList.add('ph'); ic.style.backgroundImage = photoCss(it); }
       else ic.textContent = it.icon;
       b.append(ic, h('span', {class:'on'}, it.name));
       if (locked) { b.append(h('span', {class:'ol'}, '🔒 あと' + (it.day - S.days) + '日')); b.setAttribute('aria-disabled', 'true'); }
-      b.addEventListener('click', () => { if (locked) return; S[type] = it.id; save(); applyTheme(); draw(); });
+      b.addEventListener('click', () => { if (locked) return; if (it.mine) { openMine(); return; } S[type] = it.id;
+        if (type === 'photo' && it.id) { S.bg = ''; S.season = ''; }
+        else if (it.id && (type === 'bg' || type === 'season')) S.photo = '';
+        save(); applyTheme(); draw(); });
       row.append(b);
     }
     return h('div', {class:'grp'}, h('h3', null, title), row);
@@ -373,12 +455,13 @@ function openKisekae() {
     root.append(
       h('h2', {class:'mh'}, '🎨 きせかえ'),
       h('p', {class:'sub'}, 'ログインして 日数がふえると、つかえるものが ふえるよ。'),
+      group('写真の背景（りんごの写真は さいしょから つかえるよ）', 'photo', 'なし'),
       group('背景色', 'bg', 'ふつう'),
       group('季節デザイン', 'season', 'なし'),
       group('もよう', 'pat', 'なし'),
       h('label', {class:'tg'}, cb, ' うごくかざり（ふってくるもの・うごくもの）'),
       h('div', {class:'row'},
-        h('button', {type:'button', class:'btn', onclick: () => { S.bg = ''; S.season = ''; S.pat = ''; save(); applyTheme(); draw(); }}, 'もとにもどす'),
+        h('button', {type:'button', class:'btn', onclick: () => { S.bg = ''; S.season = ''; S.pat = ''; S.photo = ''; save(); applyTheme(); draw(); }}, 'もとにもどす'),
         h('button', {type:'button', class:'btn main', onclick: closeModal}, 'とじる'))
     );
   }
@@ -387,13 +470,26 @@ function openKisekae() {
 }
 
 /* ---------- きせかえを画面に反映 ---------- */
-function unl(id) { const it = ITEMS.find(i => i.id === id); return it && S.days >= it.day ? it : null; }
+function unl(id) { const it = ITEMS.find(i => i.id === id); if (it && it.mine && !MY.on) return null; return it && S.days >= it.day ? it : null; }
+/* じぶんの写真は この たんまつ の中（localStorage）だけに ほぞんします。どこにも送りません。 */
+const PKEY = 'allsite_v1_myphoto';
+let MYURL = '';
+try { const u = localStorage.getItem(PKEY) || ''; if (/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)) MYURL = u; } catch(e) {}
+function saveMy(u) {
+  try { if (u) localStorage.setItem(PKEY, u); else localStorage.removeItem(PKEY); } catch(e) { return false; }
+  MYURL = u || ''; return true;
+}
+const photoCss = ph => ph.mine ? (MYURL ? 'url("' + MYURL + '")' : '') : 'url(' + ph.img + ')';
 function applyTheme() {
   const r = document.documentElement;
   let bg = '#fff8ec', ink = '#3a2f25', img = 'none';
   const b = unl(S.bg); if (b) { bg = b.bg; ink = b.ink; }
   const si = unl(S.season); const se = si ? SEASONS[si.id] : null;
   if (se && se.bg) { img = se.bg; bg = se.base; ink = se.ink; }
+  let ph = unl(S.photo);
+  if (ph && !photoCss(ph)) ph = null;
+  if (ph) { img = 'linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),' + photoCss(ph); bg = '#3b2a22'; ink = '#ffffff'; }
+  document.body.classList.toggle('photo', !!ph);
   const dark = ink === '#ffffff';
   r.style.setProperty('--bg', bg);
   r.style.setProperty('--ink', ink);
