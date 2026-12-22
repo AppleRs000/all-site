@@ -310,5 +310,13 @@
     "desc": "5つ一列に並べた方が勝ち",
     "url": "https://applers000.github.io/gomoku/",
     "visible": true
+  },
+  {
+    "cat": "中学・化学",
+    "icon": "",
+    "name": "元素記号",
+    "desc": "",
+    "url": "https://applers000.github.io/chemical-symbol-/",
+    "visible": true
   }
 ]
