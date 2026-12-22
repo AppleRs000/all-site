@@ -302,5 +302,13 @@
     "desc": "２つの絵を比べよう",
     "url": "https://applers000.github.io/find-the-difference/",
     "visible": true
+  },
+  {
+    "cat": "あたまの体そう",
+    "icon": "⚫️⚪️",
+    "name": "五目並べ",
+    "desc": "5つ一列に並べた方が勝ち",
+    "url": "https://applers000.github.io/gomoku/",
+    "visible": true
   }
 ]
