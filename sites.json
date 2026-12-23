@@ -318,5 +318,13 @@
     "desc": "",
     "url": "https://applers000.github.io/chemical-symbol-/",
     "visible": true
+  },
+  {
+    "cat": "算数・数学",
+    "icon": "⬜︎",
+    "name": "⬜︎を使った式",
+    "desc": "⬜︎を使った式から2次方程式・2次関数まで",
+    "url": "https://applers000.github.io/math/",
+    "visible": true
   }
 ]
