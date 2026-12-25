@@ -208,22 +208,6 @@
     "visible": true
   },
   {
-    "cat": "勉強・英語",
-    "icon": "🔤",
-    "name": "英語",
-    "desc": "英単語勉強",
-    "url": "https://applers000.github.io/English-Word/",
-    "visible": true
-  },
-  {
-    "cat": "あたまの体そう",
-    "icon": "🌀",
-    "name": "迷路",
-    "desc": "あそぶ・印刷する",
-    "url": "https://applers000.github.io/Maze_Workshop/",
-    "visible": true
-  },
-  {
     "cat": "勉強・社会",
     "icon": "↔️",
     "name": "歴史の並べかえ",
@@ -237,6 +221,30 @@
     "name": "地理クイズ",
     "desc": "世界で一番高い山は？",
     "url": "https://applers000.github.io/geography/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・英語",
+    "icon": "🔤",
+    "name": "英語",
+    "desc": "英単語勉強",
+    "url": "https://applers000.github.io/English-Word/",
+    "visible": true
+  },
+  {
+    "cat": "勉強・音楽",
+    "icon": "🎵",
+    "name": "音を楽しもう",
+    "desc": "リズムサイト",
+    "url": "https://applers000.github.io/oto-asobi/",
+    "visible": true
+  },
+  {
+    "cat": "あたまの体そう",
+    "icon": "🌀",
+    "name": "迷路",
+    "desc": "あそぶ・印刷する",
+    "url": "https://applers000.github.io/Maze_Workshop/",
     "visible": true
   },
   {
