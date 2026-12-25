@@ -240,6 +240,14 @@
     "visible": true
   },
   {
+    "cat": "勉強・音楽",
+    "icon": "🎶",
+    "name": "音楽の基礎",
+    "desc": "",
+    "url": "https://applers000.github.io/ongaku-kiso/",
+    "visible": true
+  },
+  {
     "cat": "あたまの体そう",
     "icon": "🌀",
     "name": "迷路",
